@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Promise For You</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & BODY --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Premium Dark Red/Valentine Gradient */
+            background: radial-gradient(circle at center, #5e0a0a, #2b0505, #000000);
+            color: #fff;
+            position: relative;
+        }
+
+        /* Cinematic Vignette Overlay */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- GLASS CONTAINER --- */
+        .container {
+            width: 90%;
+            max-width: 420px;
+            /* Dark Glass Effect */
+            background: rgba(40, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3); /* Gold Border */
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 550px;
+        }
+
+        /* Gold Glow Animation */
+        .container:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.6);
+            transition: 0.5s ease;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: #d4af37; /* Gold */
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- STEPS --- */
+        .step {
+            display: none;
+            width: 100%;
+            animation: cinematicFade 1.2s ease-out;
+        }
+        
+        .step.active { display: block; }
+
+        @keyframes cinematicFade {
+            from { opacity: 0; transform: scale(0.95); filter: blur(5px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+
+        /* --- IMAGE DISPLAY (FIXED) --- */
+        .photo-frame {
+            width: 100%;
+            height: 300px; /* Fixed height for consistency */
+            background: #000; /* Cinema black background */
+            border: 2px solid #d4af37; /* Gold Frame */
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            /* This ensures the FULL image is seen without cropping */
+            object-fit: contain; 
+            display: none;
+        }
+
+        .photo-frame img.active-img {
+            display: block;
+            animation: fadeInImg 1s ease;
+        }
+
+        @keyframes fadeInImg {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        /* Step 5 Final Image */
+        .final-image-container {
+            width: 100%;
+            height: auto;
+            border: 3px solid #d4af37;
+            padding: 5px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 15px;
+        }
+
+        .final-image {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: linear-gradient(45deg, #d4af37, #b48811);
+            color: #1a0505;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(45deg, #ebd169, #d4af37);
+        }
+
+        /* --- ICONS --- */
+        .icon-gold {
+            color: #d4af37;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* --- SIGNATURE --- */
+        .signature {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            z-index: 20;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .signature span {
+            color: #d4af37; /* Gold Name */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+            animation: glowName 3s infinite alternate;
+        }
+
+        @keyframes glowName {
+            from { text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+            to { text-shadow: 0 0 20px rgba(212, 175, 55, 1); }
+        }
+
+        /* --- FLOATING PARTICLES --- */
+        .bg-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Audio (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/f0bkbv.mp3" type="audio/mp4">
+    </audio>
+
+    <!-- Background Animation -->
+    <div class="bg-elements" id="bgParticles"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- STEP 1: Intro -->
+        <div class="step active" id="step1">
+            <i class="fas fa-heart icon-gold"></i>
+            <h1> Heyyy 🌸  </h1>
+            <p>I have created a small world just for you.<br>A place where promises are kept forever.</p>
+            <button class="btn" onclick="nextStep(2)">Enter Here</button>
+        </div>
+
+        <!-- STEP 2: Surprise Prep -->
+<div class="step" id="step2">
+    <i class="fas fa-magic icon-gold"></i>
+    <h1> A Surprise...</h1>
+    <p>Close your eyes for a second...<br>
+       Imagine us, together, creating memories that never fade.<br>
+       Ready to see them?</p>
+    <button class="btn" onclick="nextStep(3)">Yes, Show Me</button>
+</div>
+
+<!-- STEP 3: The Gallery (Fixed Images) -->
+<div class="step" id="step3">
+    <h1 style="font-size: 2.5rem;">Our Moments</h1>
+
+    <!-- Photo Frame -->
+    <div class="photo-frame">
+        <img src="https://i.postimg.cc/J0G6bnNH/IMG-20260211-220336-910.jpg" class="slide active-img">
+        <img src="https://i.postimg.cc/xjBD6Dcw/IMG-20260211-220344-343.jpg" class="slide">
+        <img src="https://i.postimg.cc/vTVKJT4G/IMG-20260211-220349-395.jpg" class="slide">
+        <img src="https://i.postimg.cc/1XwWWddt/IMG-20260211-220329-775.jpg" class="slide">
+    </div>
+
+    <p id="captionText">
+        I'll cherish you, honor you, and adore you through every success and every struggle, 
+        through every sunrise and every night these memories keep us close.
+    </p>
+
+    <button class="btn" onclick="nextStep(4)">Continue</button>
+</div>
+
+<script>
+const captions = [
+  "I'll cherish you, honor you, and adore you through every success and every struggle, through every sunrise and every night these memories keep us close.",
+  
+  "I'll cherish you, honor you, and adore you through every success and every struggle, through every sunrise and every night these memories keep us close.",
+
+  "My love for you is a necessity I'll make every day, a vow I'll renew with every breath, and a promise I'll keep until my last heartbeat.",
+
+  "My love for you is a necessity I'll make every day, a vow I'll renew with every breath, and a promise I'll keep until my last heartbeat."
+];
+
+function updateCaption() {
+  const slides = document.querySelectorAll(".slide");
+  const caption = document.getElementById("captionText");
+
+  slides.forEach((img, index) => {
+    if (img.classList.contains("active-img")) {
+      caption.innerText = captions[index];
+    }
+  });
+}
+
+// প্রতি 1 সেকেন্ডে চেক করবে কোন ফটো অ্যাকটিভ
+setInterval(updateCaption, 1000);
+</script>
+
+        <!-- STEP 4: The Build Up -->
+        <div class="step" id="step4">
+            <i class="fas fa-feather-alt icon-gold"></i>
+            <h1>My Vow to You</h1>
+            <p>
+                "I don't promise that it will be easy.<br>
+                But I promise it will be worth it.<br>
+                I promise to choose you, everyday.Promises don’t need witnesses.!!"
+            </p>
+            <button class="btn" onclick="nextStep(5)">See My Promise</button>
+        </div>
+
+        <!-- STEP 5: Final Reveal -->
+        <div class="step" id="step5">
+            <h1>Happy Promise Day</h1>
+            
+            <div class="final-image-container">
+                <img src="https://i.postimg.cc/QdHfwVwm/IMG-20260211-220250-101-2.jpg" alt="Promise Day" class="final-image">
+            </div>
+
+            <p style="font-size: 0.9rem; margin-bottom: 5px; line-height: 1.6;">
+I’ll listen.<br>
+I won’t disappear when things get hard.<br>
+I’ll choose honesty.<br>
+I’ll try even on bad days.<br>
+I’ll hold space for your silence.<br>
+I’ll stay gentle with your flaws.
+</p>
+
+<div style="font-size: 1.5rem; color: #d4af37; margin-top: 10px;">
+    <i class="fas fa-infinity"></i>
+    <div style="font-size: 0.9rem; margin-top: 6px; color: white;">
+        You are my today and all of my tomorrows.
+    </div>
+</div>
+
+    </div>
+
+    <!-- Signature -->
+    <div class="signature">MADE BY JORU KA GULAM~ <span> </span></div>
+
+    <script>
+        // --- MUSIC CONTROL ---
+        const music = document.getElementById("bgMusic");
+        let isPlaying = false;
+
+        function playAudio() {
+            if (!isPlaying) {
+                music.volume = 0.8;
+                music.play().then(() => {
+                    isPlaying = true;
+                }).catch(e => console.log("Audio waiting for interaction"));
+            }
+        }
+
+        // --- STEP NAVIGATION ---
+        function nextStep(stepNum) {
+            playAudio(); // Try to play music on click
+            
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            // Show new step
+            const next = document.getElementById('step' + stepNum);
+            next.classList.add('active');
+
+            // Logic for specific steps
+            if (stepNum === 3) startSlideshow();
+            if (stepNum === 5) startConfetti();
+        }
+
+        // --- SLIDESHOW (STEP 3) ---
+        let slideInterval;
+        function startSlideshow() {
+            if (slideInterval) clearInterval(slideInterval); // Prevent duplicates
+            
+            const slides = document.querySelectorAll('.slide');
+            let index = 0;
+            
+            slideInterval = setInterval(() => {
+                slides.forEach(img => img.classList.remove('active-img'));
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('active-img');
+            }, 3000); // 3 seconds per photo
+        }
+
+        // --- BACKGROUND PARTICLES (GOLD DUST) ---
+        function createParticles() {
+            const container = document.getElementById('bgParticles');
+            for(let i=0; i<30; i++) {
+                let p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.width = Math.random() * 5 + 'px';
+                p.style.height = p.style.width;
+                p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                p.style.opacity = Math.random();
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // --- GOLD CONFETTI (STEP 5) ---
+        function startConfetti() {
+            const colors = ['#d4af37', '#ffffff', '#ff0000'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.style.position = 'absolute';
+                    c.style.top = '-10px';
+                    c.style.left = Math.random() * 100 + '%';
+                    c.style.width = '8px';
+                    c.style.height = '15px';
+                    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                    c.style.zIndex = '999';
+                    
+                    // Simple fall animation
+                    c.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(100vh) rotate(720deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 2000 + 2000,
+                        easing: 'linear',
+                        iterations: 1
+                    });
+                    
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 4000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
